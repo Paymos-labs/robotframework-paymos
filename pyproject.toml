@@ -1,0 +1,86 @@
+[build-system]
+requires = ["hatchling>=1.27.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "robotframework-paymos"
+version = "1.0.0"
+description = "Official zero-dependency Robot Framework library for Paymos custodial crypto payments, sandbox simulations, and X-Webhook-Signature verification"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+  { name = "Paymos Labs", email = "support@paymos.io" },
+]
+maintainers = [
+  { name = "Alex Volkov", email = "alex@paymos.io" },
+]
+dependencies = [
+  "robotframework>=7.0",
+]
+keywords = [
+  "robotframework",
+  "robot-framework",
+  "robotframework-library",
+  "paymos",
+  "payments",
+  "crypto",
+  "stablecoins",
+  "usdt",
+  "usdc",
+  "xaut",
+  "webhooks",
+  "testing",
+  "acceptance-testing",
+  "rpa",
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Framework :: Robot Framework",
+  "Framework :: Robot Framework :: Library",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Office/Business :: Financial",
+  "Topic :: Security :: Cryptography",
+  "Topic :: Software Development :: Testing",
+  "Topic :: Software Development :: Testing :: Acceptance",
+  "Typing :: Typed",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+  "build>=1.2.1",
+  "twine>=6.1.0",
+]
+
+[project.urls]
+Homepage = "https://paymos.io/docs/testing"
+Documentation = "https://paymos.io/docs/testing"
+Repository = "https://github.com/Paymos-labs/robotframework-paymos"
+Issues = "https://github.com/Paymos-labs/robotframework-paymos/issues"
+Changelog = "https://github.com/Paymos-labs/robotframework-paymos/blob/main/CHANGELOG.md"
+
+[tool.hatch.build.targets.wheel]
+packages = ["PaymosLibrary"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "/PaymosLibrary",
+  "/tests",
+  "/README.md",
+  "/CHANGELOG.md",
+  "/SECURITY.md",
+  "/LICENSE",
+  "/pyproject.toml",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
